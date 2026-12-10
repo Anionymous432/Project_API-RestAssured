@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Spring Boot File Upload</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url("/images/background.jpg") no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: #f5f5f5;
+            padding: 30px;
+            border-radius: 8px;
+            width: 400px;
+            text-align: center;
+        }
+        h2 { margin-bottom: 20px; }
+        form { margin-bottom: 20px; }
+        input[type="file"] { margin: 10px 0; }
+        button {
+            background: #f5f5f5;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Spring Boot File Upload Example</h2>
+
+    <!-- Single File Upload -->
+    <form method="post" action="/upload" enctype="multipart/form-data">
+        <h3>Upload Single File</h3>
+        <input type="file" name="file" required>
+        <button type="submit">Submit</button>
+    </form>
+
+    <!-- Multiple File Upload -->
+    <form method="post" action="/uploadMultiple" enctype="multipart/form-data">
+        <h3>Upload Multiple Files</h3>
+        <input type="file" name="files" multiple required>
+        <button type="submit">Submit</button>
+    </form>
+
+    <!-- Download File -->
+    <form method="get" action="/download/" onsubmit="return downloadFile(event)">
+        <h3>Download File</h3>
+        <input type="text" id="filename" name="filename" placeholder="Enter filename" required>
+        <button type="submit">Download</button>
+    </form>
+
+    <script>
+        function downloadFile(event) {
+            event.preventDefault();
+            const filename = document.getElementById("filename").value;
+            if (filename) {
+                window.location.href = "/download/" + encodeURIComponent(filename);
+            }
+            return false;
+        }
+    </script>
+</div>
+</body>
+</html>

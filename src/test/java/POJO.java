@@ -19,7 +19,7 @@ public class POJO {
         return phone;
     }
 
-    public String[] getCourse() {
+    public String[] getCourse(String[] arr) {
         return course;
     }
 
